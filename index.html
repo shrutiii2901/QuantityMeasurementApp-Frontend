@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quantity Measurement App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+  
+  <div class="left-panel">
+    <img src="images\6914340.jpg" alt="image">
+    <h3>QUANTITY MEASUREMENT APP</h3>
+  </div>
+
+ 
+  <div class="right-panel">
+
+    
+    <div class="tabs">
+      <span id="loginTab" onclick="showLogin()">LOGIN</span>
+      <span id="signupTab" class="active" onclick="showSignup()">SIGNUP</span>
+    </div>
+
+    
+    <form id="signupForm">
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name">
+
+      <label>Email Id</label>
+      <input type="email" placeholder="Enter your email">
+
+      <label>Password</label>
+      <div class="password-box">
+        <input type="password" id="password" placeholder="Enter password">
+        <span onclick="togglePassword()">👁</span>
+      </div>
+
+      <label>Mobile Number</label>
+      <input type="text" placeholder="Enter mobile number">
+
+      <button type="submit">Signup</button>
+    </form>
+
+ 
+    <form id="loginForm" style="display: none;">
+      <label>Email Id</label>
+      <input type="email" placeholder="Enter your email">
+
+      <label>Password</label>
+      <input type="password" placeholder="Enter password">
+
+      <button type="submit">Login</button>
+    </form>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
