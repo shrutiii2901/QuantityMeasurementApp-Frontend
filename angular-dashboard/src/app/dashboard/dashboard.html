@@ -1,0 +1,96 @@
+<app-navbar></app-navbar>
+
+<div class="main">
+
+    <!-- TYPE -->
+    <h2>CHOOSE TYPE</h2>
+    <div class="types">
+        <div class="type-card" [class.active]="selectedType==='Length'" (click)="selectType('Length')">
+            📏<br>Length
+        </div>
+
+        <div class="type-card" [class.active]="selectedType==='Weight'" (click)="selectType('Weight')">
+            ⚖️<br>Weight
+        </div>
+
+        <div class="type-card" [class.active]="selectedType==='Volume'" (click)="selectType('Volume')">
+            🧪<br>Volume
+        </div>
+
+        <div class="type-card" [class.active]="selectedType==='Temperature'" (click)="selectType('Temperature')">
+            🌡️<br>Temperature
+        </div>
+    </div>
+
+    <!-- OPERATION -->
+    <h2>CHOOSE OPERATION</h2>
+    <div class="operations">
+
+        <button [class.active]="selectedOperation==='Compare'" (click)="setOperation('Compare')">
+            Comparison
+        </button>
+
+        <button [class.active]="selectedOperation==='Convert'" (click)="setOperation('Convert')">
+            Conversion
+        </button>
+
+        <button [class.active]="selectedOperation==='Add'" (click)="setOperation('Add')">
+            Addition
+        </button>
+
+        <button [class.active]="selectedOperation==='Subtract'" (click)="setOperation('Subtract')">
+            Subtraction
+        </button>
+
+        <button [class.active]="selectedOperation==='Divide'" (click)="setOperation('Divide')">
+            Division
+        </button>
+
+    </div>
+    <!-- INPUT -->
+    <div class="row">
+        <div class="col">
+            <label>FROM</label>
+            <input type="number" [(ngModel)]="value1" placeholder="Enter value">
+
+            <select [(ngModel)]="unit1">
+                <option *ngFor="let u of units" [ngValue]="u">
+                    {{u}}
+                </option>
+            </select>
+        </div>
+
+        <div class="col">
+            <label>TO</label>
+            <input type="text" [value]="result" placeholder="Converted value" readonly>
+
+            <select [(ngModel)]="unit2">
+                <option *ngFor="let u of units" [ngValue]="u">
+                    {{u}}
+                </option>
+            </select>
+        </div>
+    </div>
+
+    <!-- BUTTON -->
+    <button class="convert-btn" (click)="calculate()">Convert</button>
+
+    <!-- HISTORY -->
+    <div class="history-box">
+        <h2>RECENT HISTORY</h2>
+
+        <div class="history-card" *ngFor="let h of history">
+            <div class="title">{{h.operation}}</div>
+
+            <div class="expr">
+                {{h.value1}} {{h.unit1}} → {{h.value2}} {{h.unit2}}
+            </div>
+
+            <div class="res">
+                {{h.result}} {{h.unit2}}
+            </div>
+        </div>
+
+    </div>
+
+</div>

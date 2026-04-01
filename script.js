@@ -18,3 +18,16 @@ function togglePassword() {
   const pass = document.getElementById("password");
   pass.type = pass.type === "password" ? "text" : "password";
 }
+function loginUser(event) {
+  event.preventDefault(); // stop page refresh
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  if (email && password) {
+    // redirect to Angular app
+    window.location.href = "http://localhost:4200";
+  } else {
+    alert("Please enter email and password");
+  }
+}
